@@ -14,7 +14,7 @@ The main project uses Unity **6000.5.2f1** and `Assets/Scenes/Prototype Map.unit
 ## Unity 7 combat rebuild
 
 Open `F:\Unity Projects\AC_Game-Unity7` with Unity **7000.0.0a22**.
-The first combat milestone is implemented on `unity-7-alpha-rebuild`, based on `90f2113`. Hold Attack to fire from the mech's muzzle. The reticle turns red when it locks. Free aim and locked fire both use the existing PhysX map colliders. Each round is a pure entity. GameObjects provide the camera and input, actor hitboxes, tracer meshes and HUD. The target's GameObject-backed entity holds its 30 HP.
+The first combat milestone is implemented on `unity-7-alpha-rebuild`, based on `90f2113`. Hold Attack to fire from the mech's muzzle. The reticle turns red when it locks. Free aim and locked fire both use the existing PhysX map colliders. Each pooled bullet GameObject's entity holds its flight data. GameObjects also provide the camera and input, actor hitboxes, and HUD. The target's GameObject-backed entity holds its 30 HP.
 
 **Verified on 28 November 2026 with Entities 7.0.0 and Pipeline 1.0.1.** All 5 Edit Mode and 13 Play Mode tests passed. The XML reports are in the Unity checkout under `Logs/ecs-combat-edit.xml` and `Logs/ecs-combat-play.xml`.
 
@@ -26,6 +26,14 @@ The first combat milestone is implemented on `unity-7-alpha-rebuild`, based on `
 **ECS component refactor, 29 November 2026.** Actor setup adds current HP, maximum HP, and the damage buffer together. Projectile flight reads split components directly through `IJobEntity`, batches PhysX casts, and retries full result slices with a reusable buffer. A round can still hit after its shooter is destroyed. Unloading its launch scene retires the round, and the presentation pool reuses mesh and trail GameObjects. Component conventions are in the Unity checkout's `AGENTS.md`.
 
 All 5 Edit Mode and 14 Play Mode tests passed on Unity 7000.0.0a22. The suite checks that a round can hit after its shooter is destroyed, that cover still wins behind ten ignored hitboxes, and that scene reload clears rounds and tracers. Reports are in `Logs/ecs-components-edit.xml` and `Logs/ecs-components-play.xml` in the Unity checkout.
+
+**Pooled projectile entities, 29 November 2026.** Each scene's pool adds ECS components to a bullet GameObject when it creates the round. Launch resets those components and enables `ProjectileActive`. The flight system disables it after presentation has shown the terminal point, returning the same GameObject and entity to the pool. The weapon samples the current camera frame, and flight resolves hits with component and buffer lookups. The Unity checkout's `AGENTS.md` records the `Data`, `System`, and `Script` suffixes.
+
+All 5 Edit Mode and 14 Play Mode tests passed on Unity 7000.0.0a22. The expiry test verifies that the same GameObject and entity are reused with fresh projectile data. The suite also checks same-camera-frame firing, hits after the shooter is destroyed, and scene reload. Reports are in `Logs/ecs-pooled-edit.xml` and `Logs/ecs-pooled-play.xml` in the Unity checkout.
+
+**Shared projectile transform, 29 November 2026.** The bullet GameObject's transform is now the current projectile position. The `IJobEntity` preparation job reads it through `TransformLookup` to build the PhysX ray batch. Flight applies the resolved world position through `TransformRef` before Unity dispatches GameObject transform changes. The pool reads the impact position to place trails and effects.
+
+All 5 Edit Mode and 14 Play Mode tests passed. The expiry and reuse test checked the bullet's world position beneath a translated, rotated, and scaled pool. The Windows x64 player built successfully. Reports are in `Logs/ecs-transform-edit.xml`, `Logs/ecs-transform-play.xml`, and `Logs/ecs-transform-windows.log` in the Unity checkout.
 
 **Open playtest question.** During a full-speed dash, is it easy to follow the purple round all the way to the small gray target?
 
