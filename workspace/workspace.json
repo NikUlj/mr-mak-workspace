@@ -199,7 +199,7 @@
       "type": "group",
       "category": "game",
       "created": "2026-10-23",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "folder": "2026-10-23_mech-prototype",
       "steps": [
         {
@@ -230,6 +230,10 @@
         {
           "name": "ECS combat plan",
           "path": "ecs-combat-plan.md"
+        },
+        {
+          "name": "Nine Breaker source map",
+          "path": "nine-breaker-source-map.md"
         }
       ],
       "status": "active",

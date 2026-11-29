@@ -105,6 +105,7 @@ ideas introduced in its written pitch. Carry the record forward with revisions.
 - [Wiki overview](../../workspace/2026-10-23_mech-prototype/overview.html)
 - [Prototype status and observations](../../workspace/2026-10-23_mech-prototype/prototype.html)
 - [Code plan for the first combat playtest](../../workspace/2026-10-23_mech-prototype/code-plan.md)
+- [Nine Breaker gameplay source map and verified battle replay](../../workspace/2026-10-23_mech-prototype/nine-breaker-source-map.md)
 - [Code review and development stopping point (24 October 2026)](../../workspace/2026-10-23_mech-prototype/code-review.md)
 - [Asset catalogue](../../workspace/2026-10-23_mech-prototype/assets.card.json)
 - [Prototype Player Mech development card](../../workspace/2026-10-23_prototype-player-mech/overview.card.json)
