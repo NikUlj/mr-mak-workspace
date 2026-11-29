@@ -14,7 +14,7 @@ The main project uses Unity **6000.5.2f1** and `Assets/Scenes/Prototype Map.unit
 ## Unity 7 combat rebuild
 
 Open `F:\Unity Projects\AC_Game-Unity7` with Unity **7000.0.0a22**.
-The first combat milestone is implemented in the working tree on `unity-7-alpha-rebuild`, based on `90f2113`. Hold Attack to fire from the mech's muzzle. The reticle turns red when it locks. Free aim and locked fire both use the existing PhysX map colliders. Each round is a pure entity. GameObjects provide the camera and input, actor hitboxes, tracer meshes and HUD. The target's GameObject-backed entity holds its 30 HP.
+The first combat milestone is implemented on `unity-7-alpha-rebuild`, based on `90f2113`. Hold Attack to fire from the mech's muzzle. The reticle turns red when it locks. Free aim and locked fire both use the existing PhysX map colliders. Each round is a pure entity. GameObjects provide the camera and input, actor hitboxes, tracer meshes and HUD. The target's GameObject-backed entity holds its 30 HP.
 
 **Verified on 28 November 2026 with Entities 7.0.0 and Pipeline 1.0.1.** All 5 Edit Mode and 13 Play Mode tests passed. The XML reports are in the Unity checkout under `Logs/ecs-combat-edit.xml` and `Logs/ecs-combat-play.xml`.
 
@@ -22,6 +22,10 @@ The first combat milestone is implemented in the working tree on `unity-7-alpha-
 - Pausing stopped fire and travel. The dash regression checked the projectile origin and muzzle in the same camera callback. Reloading cleared the projectiles and tracers, restored health, and allowed three more hits.
 - A fixed-input comparison matched the original motor at the measured precision. The step rose 0.200 units, the jump rose 1.917 units in six frames, the map ramp rose 0.923 units, and the dash traveled 4.225 units in five frames.
 - The Windows x64 build at `Build/AC_Game.exe` launched with Direct3D 11, showed 30/30 HP, and rendered a fired projectile in Prototype Map. In the live Editor, Pipeline captured the black free-aim ring, the red locked ring with a round in flight, and the black ring at 0/30 HP.
+
+**ECS component refactor, 29 November 2026.** Actor setup adds current HP, maximum HP, and the damage buffer together. Projectile flight reads split components directly through `IJobEntity`, batches PhysX casts, and retries full result slices with a reusable buffer. A round can still hit after its shooter is destroyed. Unloading its launch scene retires the round, and the presentation pool reuses mesh and trail GameObjects. Component conventions are in the Unity checkout's `AGENTS.md`.
+
+All 5 Edit Mode and 14 Play Mode tests passed on Unity 7000.0.0a22. The suite checks that a round can hit after its shooter is destroyed, that cover still wins behind ten ignored hitboxes, and that scene reload clears rounds and tracers. Reports are in `Logs/ecs-components-edit.xml` and `Logs/ecs-components-play.xml` in the Unity checkout.
 
 **Open playtest question.** During a full-speed dash, is it easy to follow the purple round all the way to the small gray target?
 
