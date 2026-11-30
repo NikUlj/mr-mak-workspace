@@ -21,14 +21,14 @@
     <div>
       <span class="eyebrow">An existing foundation to build on</span>
       <h1>The<br>prototype<span class="accent">.</span></h1>
-      <p class="lead">The stationary opponent signals each shot with an amber muzzle cue. Compare direct and predictive aim against the same strafe, then try changing direction after the cue.</p>
+      <p class="lead">Fight the stationary opponent in Prototype Map. The first lethal hit decides the duel. Press R on the result screen to start another attempt.</p>
       <div class="actions"><a class="action primary" href="#source">Project details <span aria-hidden="true">↓</span></a><a class="action" href="#playtests">Test records <span aria-hidden="true">↓</span></a></div>
     </div>
     <aside class="build-stage" aria-label="Playable build status">
       <span class="stage-symbol" aria-hidden="true">＋</span>
       <h2>AC_Game</h2>
-      <p>Both actors start at 30 HP. Each hit costs 10 HP. Restart Play Mode for a fresh attempt.</p>
-      <span class="tab-hint">Stationary opponent · 25 November 2026</span>
+      <p>Win, loss and retry are wired in Prototype Map. Retry restores health, positions, weapons and targeting.</p>
+      <span class="tab-hint">Repeatable duel · 30 November 2026</span>
     </aside>
   </header>
 
@@ -82,7 +82,7 @@
       <article class="direction-card"><div class="card-topline"><span>Projectile data</span><span>Configured</span></div><h3>One default bullet type</h3><p>The default asset sets damage to 10, speed to 20 units/second, and lifetime to 30 seconds. Gravity and piercing are disabled; impact effects and audio are unassigned.</p><code class="source-reference">Assets/Scriptable Objects/DefaultBulletType.asset</code></article>
     </div>
     <div class="scope-note"><b>Scene connections</b><p>On Main Camera, the Cinemachine Brain Updated event calls <code>PlayerAimAndFire.OnCameraUpdated</code>. Locked shots lead the selected hitbox. Free aim follows the reticle. Both weapons use the scene projectile pool and each actor owns its health. The HUD shows both HP values and colors the reticle when locked.</p></div>
-    <div class="scope-note"><b>Stationary opponent</b><p>In the original comparison setup, the target starts 14.2 units from the player. Its amber cue lasts 0.75 seconds, followed by one shot and 1 second of recovery. The target starts on Direct. Switch its Shooting Controller’s Aim Mode to Predictive to compare the same attack. Step 4 adds win, loss and retry.</p></div>
+    <div class="scope-note"><b>Stationary opponent</b><p>In the original comparison setup, the target starts 14.2 units from the player. Its amber cue lasts 0.75 seconds, followed by one shot and 1 second of recovery. The target starts on Direct. Switch its Shooting Controller’s Aim Mode to Predictive to compare the same attack.</p></div>
   </section>
 
   <section class="content-section" id="controls" aria-labelledby="controls-title">
@@ -95,6 +95,7 @@
       <tr><th scope="row">Dash</th><td>Left Shift</td><td>Left stick press</td></tr>
       <tr><th scope="row">Fire (Attack)</th><td>Hold left mouse button or Enter</td><td>Hold west face button</td></tr>
       <tr><th scope="row">Target selection</th><td>Automatic around crosshair</td><td>Automatic around crosshair</td></tr>
+      <tr><th scope="row">Retry after the fight</th><td>R</td><td>—</td></tr>
     </tbody></table></div>
     <p class="detail-note">The bindings are defined in <code>Assets/Input/InputSystem_Actions.inputactions</code>. Keyboard and mouse are the priority for the first duel and the next movement experiments. Dedicated gamepad testing is deferred.</p>
   </section>
@@ -115,6 +116,11 @@
 
   <section class="content-section" id="playtests" aria-labelledby="playtests-title">
     <div class="section-heading"><div><span class="eyebrow">05 / Review notes</span><h2 id="playtests-title">What has been verified?</h2></div><p>Keep file inspection distinct from tested game behavior.</p></div>
+    <div class="revision-note" id="repeatable-duel-playtest">
+      <h3>30 November 2026 · Win, loss and retry</h3>
+      <p>Unity 6000.5.2f1 passed all 11 Edit Mode tests and both new encounter Play Mode cases. With two lethal rounds due to hit on the same frame, the first hit fixed the result and the other round dealt no damage. Combat stopped, the pending cue cleared, and both outcomes showed the R-to-retry hint. Retry reloaded Prototype Map, restored both actors and accepted fresh shots.</p>
+      <p>The existing shooting tests passed. The same 10 enemy attack tests failed on the original revision and with the encounter changes. Those fixtures include earlier assumptions about starting health, wind-up and shared ammunition.</p>
+    </div>
     <div class="revision-note" id="gravity-round-playtest">
       <h3>30 November 2026 · Current build playtest</h3>
       <p>The owner said they were ready to wrap up this playtest after trying multiple configurations. With <strong>Affected by Gravity</strong> enabled, they observed misses with the player’s locked fire and the opponent’s predictive aim.</p>
@@ -184,11 +190,17 @@
         <div><dt>Next step</dt><dd>A proposed change or an agreed decision. Add accepted choices to the Decisions tab.</dd></div>
       </dl>
     </details>
-    <div class="scope-note"><b>Next validation question</b><p>Can a tester win, deliberately lose and retry in the Windows player? Check that a shot already in flight cannot change the result and that retry restores both combatants to their starting state.</p></div>
+    <div class="scope-note"><b>Next hands-on check</b><p>Win once, deliberately lose once, and use R to retry in the Windows player. Check that the result is easy to read while tracking the opponent and that the next attempt starts where expected.</p></div>
   </section>
 
   <section class="content-section" id="revisions" aria-labelledby="revisions-title">
-    <div class="section-heading"><div><span class="eyebrow">06 / Build records</span><h2 id="revisions-title">An existing Windows build.</h2></div><p>Executable presence does not establish which source revision it contains.</p></div>
+    <div class="section-heading"><div><span class="eyebrow">06 / Build records</span><h2 id="revisions-title">Windows builds.</h2></div><p>Keep each executable with its supporting files.</p></div>
+    <div class="revision-note" id="repeatable-duel-build">
+      <h3>30 November 2026 · Repeatable duel</h3>
+      <span class="source-path">F:\Unity Projects\AC_Game\Build\Encounter\AC_Game.exe</span>
+      <p>Built for Windows x64 with Unity 6000.5.2f1 from <code>1495a62</code> plus the encounter changes. The build uses the tracked straight rounds and 10-damage enemy shot. Launch the executable from its folder to enter Prototype Map. Use keyboard and mouse for combat and press R when the result appears.</p>
+      <p>The standalone startup check ran outside the Editor in batch mode. The player initialized Direct3D 11 and loaded the starting scene without a runtime exception.</p>
+    </div>
     <div class="revision-note">
       <span class="source-path">F:\Unity Projects\AC_Game\Build\AC.exe</span>
       <p>The Build folder contains <code>AC.exe</code>, <code>AC_Data/</code>, <code>UnityPlayer.dll</code>, and supporting runtime files. Launch from that folder with its supporting files present.</p>
@@ -205,7 +217,7 @@
     </details>
   </section>
 
-  <footer class="page-footer"><span>Mech Prototype / Test records updated 25 November 2026</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="page-footer"><span>Mech Prototype / Test records updated 30 November 2026</span><a href="#top">Back to top ↑</a></footer>
 </main>
 </body>
 </html>

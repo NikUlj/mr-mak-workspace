@@ -47,6 +47,8 @@ Give the attack component a C# state machine. During **Wind-up** it signals the 
 
 ### 4. Close the encounter and play it repeatedly
 
+**Implemented 30 November 2026.** Prototype Map shows the result and an R-to-retry hint. The first lethal projectile decides the outcome, and loading the scene again starts a fresh duel. [Prototype test and build records](#/mech-prototype/1)
+
 Give a scene-local encounter controller three states called **Fighting**, **Won** and **Lost**. It listens to the two death events, resolves one outcome, stops combat and exposes Retry. Prototype Map can start and finish a fight on its own. A future run controller can start that same encounter and consume its result when there is a carryover rule to test. Reload the scene for a fresh attempt. Include a keyboard retry action and a visible control hint. Build the Windows player from the tested revision and run it outside the Editor.
 
 **End-of-fight rule for this playtest.** The first lethal hit processed while Fighting fixes the result. Enemy death wins the duel, and player death loses it. Cancel pending attacks and stop applying projectile damage as soon as the result is set, including later impacts in the same frame. Keep the result and retry hint visible. Test both outcomes with another shot already in flight, then retry and confirm the new encounter accepts damage normally.
