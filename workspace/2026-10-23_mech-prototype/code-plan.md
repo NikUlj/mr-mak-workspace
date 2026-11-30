@@ -1,6 +1,6 @@
 # Code plan for the first combat playtest
 
-**Plan updated 25 November 2026 · Movement baseline at `ab5d1fa`**
+**Plan updated 30 November 2026 · Movement baseline at `ab5d1fa`**
 
 Build one repeatable fight in **Prototype Map**. The player can already move, jump, dash, aim and fire. Give the existing target health, then let one opponent signal and return fire. Show who took damage, end the fight when either combatant dies, and restart it with one input. The first question is whether maneuvering, tracking and dodging one opponent feels good enough to want another attempt.
 
@@ -80,7 +80,9 @@ Give a scene-local encounter controller three states called **Fighting**, **Won*
 
 For each attempt, note the input device, outcome, approximate duration and one concrete moment the tester found satisfying or confusing. Ask whether they could keep the enemy in view during a dash, predict when to evade, and explain why a shot hit or missed. Capture the simplest reproduction for a problem. Use Edit Mode tests for damage arithmetic and single death notification. Use Play Mode tests for hit, cover and retry behavior alongside the movement fixtures.
 
-**Gamepad pass after the keyboard-and-mouse duel.** The current controller normalizes movement input, so half stick deflection gives full directional input. It also treats a held right stick like a mouse delta. When gamepad playtesting begins, preserve left-stick magnitude, interpret right-stick look as a turn rate over time, and keep mouse look based on pointer delta. Test half and full stick travel and a one-second turn at 30, 60 and 120 FPS. Then run the same duel through retry with a gamepad and recheck mouse look.
+**Keyboard and mouse remain the priority.** Use them for the duel and the upcoming movement experiments. Keep existing gamepad bindings and use shared Input System actions for new mechanics so they can be played with a controller later. Defer dedicated gamepad tuning and playtesting to a later milestone. [Input priority decision D-010](#/mech-prototype/3)
+
+**Deferred gamepad checks.** The current controller normalizes movement input, so half stick deflection gives full directional input. It also treats a held right stick like a mouse delta. When gamepad playtesting begins, preserve left-stick magnitude, interpret right-stick look as a turn rate over time, and keep mouse look based on pointer delta. Test half and full stick travel and a one-second turn at 30, 60 and 120 FPS. Then run the same duel through retry with a gamepad and recheck mouse look.
 
 **Mobility experiments proposed on 22 November.** Establish the repeatable duel first. Keep the opponent, map, ground speed and dash impulse fixed while comparing one change at a time.
 

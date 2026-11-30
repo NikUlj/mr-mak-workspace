@@ -95,9 +95,11 @@ Open [Prototype Player Mech](#/prototype-player-mech/0). Its Workspace card ID i
 
 When playtests call for a choice between attacks or tactics such as waiting and repositioning, use Unity Behavior as the first graph tool to evaluate. Its graph can drive the same attack component. A third-party tree remains an option if a specific requirement warrants it. [Code plan and playtest criteria](#/mech-prototype/5)
 
-### D-010 · Keyboard and mouse for the first duel
+### D-010 · Prioritize keyboard and mouse
 
-**Agreed 22 November 2026.** Develop and test the first repeatable duel with keyboard and mouse so the team has one control scheme on which to judge movement and aim. Gamepad play is a likely later target. Keep the existing bindings and use shared gameplay actions such as Move, Look, Jump, Dash and Attack. Tune analog movement and stick look once the keyboard-and-mouse duel is playable. [Code plan and playtest criteria](#/mech-prototype/5)
+**Agreed 22 November 2026.** Develop and test the first repeatable duel with keyboard and mouse so the team has one control scheme on which to judge movement and aim. Keep the existing gamepad bindings and use shared gameplay actions such as Move, Look, Jump, Dash and Attack.
+
+**Updated 30 November 2026.** Keep keyboard and mouse as the development and playtest priority for the upcoming movement experiments. Defer dedicated gamepad tuning and playtesting to a later milestone. Use shared input actions for new mechanics so they can support gamepad bindings when that pass begins. [Code plan and playtest criteria](#/mech-prototype/5)
 
 ### D-011 · Resolve player aim after the camera moves
 
