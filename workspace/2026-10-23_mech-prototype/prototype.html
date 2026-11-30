@@ -82,7 +82,7 @@
       <article class="direction-card"><div class="card-topline"><span>Projectile data</span><span>Configured</span></div><h3>One default bullet type</h3><p>The default asset sets damage to 10, speed to 20 units/second, and lifetime to 30 seconds. Gravity and piercing are disabled; impact effects and audio are unassigned.</p><code class="source-reference">Assets/Scriptable Objects/DefaultBulletType.asset</code></article>
     </div>
     <div class="scope-note"><b>Scene connections</b><p>On Main Camera, the Cinemachine Brain Updated event calls <code>PlayerAimAndFire.OnCameraUpdated</code>. Locked shots lead the selected hitbox. Free aim follows the reticle. Both weapons use the scene projectile pool and each actor owns its health. The HUD shows both HP values and colors the reticle when locked.</p></div>
-    <div class="scope-note"><b>Stationary opponent</b><p>The target starts 14.2 units from the player. Its amber cue lasts 0.75 seconds, followed by one shot and 1 second of recovery. The target starts on Direct. Switch its Shooting Controller’s Aim Mode to Predictive to compare the same attack. Step 4 adds win, loss and retry.</p></div>
+    <div class="scope-note"><b>Stationary opponent</b><p>In the original comparison setup, the target starts 14.2 units from the player. Its amber cue lasts 0.75 seconds, followed by one shot and 1 second of recovery. The target starts on Direct. Switch its Shooting Controller’s Aim Mode to Predictive to compare the same attack. Step 4 adds win, loss and retry.</p></div>
   </section>
 
   <section class="content-section" id="controls" aria-labelledby="controls-title">
@@ -115,6 +115,11 @@
 
   <section class="content-section" id="playtests" aria-labelledby="playtests-title">
     <div class="section-heading"><div><span class="eyebrow">05 / Review notes</span><h2 id="playtests-title">What has been verified?</h2></div><p>Keep file inspection distinct from tested game behavior.</p></div>
+    <div class="revision-note" id="gravity-round-playtest">
+      <h3>30 November 2026 · Current build playtest</h3>
+      <p>The owner said they were ready to wrap up this playtest after trying multiple configurations. With <strong>Affected by Gravity</strong> enabled, they observed misses with the player’s locked fire and the opponent’s predictive aim.</p>
+      <p>Source inspection confirmed that gravity-enabled rounds aim at the target’s current hitbox center and then curve downward in flight. Grenade launcher prototyping is deferred. The next playtest should cover winning, losing and retrying the duel with straight rounds.</p>
+    </div>
     <div class="revision-note" id="dash-projectile-collision">
       <h3>29 November 2026 · Dashing across an incoming round</h3>
       <p>At 20 FPS, a keyboard dash could carry the player across a round traveling at 40 units per second while both ends of the dash frame were clear of the shot. Projectile travel now checks the player capsule's displacement over the same frame and uses whichever contact comes first. The regression reproduces the miss on the old code. With the fix, crossing the round drops the player from 30 to 20 HP, and a wall reached first consumes the round and preserves 30 HP.</p>
@@ -179,7 +184,7 @@
         <div><dt>Next step</dt><dd>A proposed change or an agreed decision. Add accepted choices to the Decisions tab.</dd></div>
       </dl>
     </details>
-    <div class="scope-note"><b>Next validation question</b><p>Can a tester see the muzzle cue while tracking the opponent, dodge on purpose and explain why a steady strafe worked against one aim mode while a change of direction worked against both?</p></div>
+    <div class="scope-note"><b>Next validation question</b><p>Can a tester win, deliberately lose and retry in the Windows player? Check that a shot already in flight cannot change the result and that retry restores both combatants to their starting state.</p></div>
   </section>
 
   <section class="content-section" id="revisions" aria-labelledby="revisions-title">

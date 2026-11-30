@@ -107,6 +107,10 @@ When playtests call for a choice between attacks or tactics such as waiting and 
 
 **Agreed 25 November 2026.** The player and enemy types share the same aim calculation. A shooter can aim at the current hitbox center or lead its measured movement. The player starts with predictive locked fire. The stationary opponent starts with direct aim and exposes both modes in the Inspector. It commits when the cue begins, so the player can change course before impact. Compare both modes against the same strafe before tuning the attack. [Coding plan](#/mech-prototype/5)
 
+### D-013 · Defer grenade launcher prototyping
+
+**Agreed 30 November 2026.** Finish the first repeatable duel with straight rounds. Revisit the grenade launcher, its trajectory and its aim controls when it has a dedicated playtest. [Playtest observations](#/mech-prototype/1) · [Code plan](#/mech-prototype/5)
+
 ## Future entries
 
 For each new agreement, add a stable decision ID, date, choice, reason, and
