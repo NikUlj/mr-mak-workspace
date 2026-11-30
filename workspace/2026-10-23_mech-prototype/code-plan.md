@@ -1,6 +1,6 @@
 # Code plan for the first combat playtest
 
-**Plan updated 30 November 2026 · Movement baseline at `ab5d1fa`**
+**Plan updated 1 December 2026 · Movement baseline at `ab5d1fa`**
 
 Build one repeatable fight in **Prototype Map**. The player can already move, jump, dash, aim and fire. Give the existing target health, then let one opponent signal and return fire. Show who took damage, end the fight when either combatant dies, and restart it with one input. The first question is whether maneuvering, tracking and dodging one opponent feels good enough to want another attempt.
 
@@ -64,7 +64,9 @@ Give a scene-local encounter controller three states called **Fighting**, **Won*
 | **Hit detection** | Step 2 configured projectile travel for Default, Target and Player. `CombatRaycast` skips the shooter’s hierarchy and ordinary triggers. Damageable trigger hitboxes can receive hits through their parent actor. Pooled projectile colliders use Ignore Raycast. |
 | **Weapon and projectile code** | The pool resets the shooter and shot data on reuse. A muzzle impact can block a camera-selected point. Both weapons now use the same firing operation, with independent cooldowns and aim modes. Gravity and piercing are disabled on the tested round. Verify them when a planned weapon needs either behavior. |
 
-**Controller readability and Inspector layout.** On the next movement edit, do a small cleanup before changing behavior. Group the existing serialized fields under Inspector headers for References, Ground movement, Air movement, Jump and dash, Collision, and Camera look. Give `skinWidth` a tooltip explaining the clearance between the capsule and a surface. Keep serialized field names, values and assigned references for settings still in use. Remove the unused aim reference, frame counter and commented-out experiments. In the collision methods, name the per-frame travel vector `displacement` so it is easy to distinguish from velocity. Verify the player prefab still shows ground speed 15 and dash impulse 50, then repeat the step 1 route before tuning anything.
+**Controller readability and Inspector layout · 1 December 2026.** `PlayerController` groups its settings under References, Ground movement, Air movement, Jump and dash, Collision, and Camera look. A tooltip explains the capsule clearance set by `skinWidth`. The cleanup removed the unused aim field, frame counter and old experiments. The collision methods call per-frame travel `displacement`.
+
+Unity 6000.5.2f1 compiled the cleanup with zero console errors. The player prefab still loads ground speed 15, dash impulse 50 and step height 0.3, with both controller references assigned. Four temporary Play Mode checks on a saved copy of Prototype Map passed for a shallow ramp, a 25 cm step, jumping and landing, low-ceiling contact, an air dash into a corner, and camera turning. The original and cleaned controllers had identical results across all 25 Play Mode cases, including 12 existing combat test failures. Repeat the full Step 1 keyboard and mouse route before tuning dash cooldown.
 
 ## Architecture for this prototype
 
