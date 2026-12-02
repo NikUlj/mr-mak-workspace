@@ -93,7 +93,7 @@ Open [Prototype Player Mech](#/prototype-player-mech/0). Its Workspace card ID i
 
 **Agreed 21 November 2026.** The first ranged opponent uses a C# state machine for wind-up, firing and recovery. The playtest asks whether the player can read the cue and dodge one shot. Keeping the timing in one component makes that test easy to repeat. The enemy can request an attack, observe its completion and cancel it on death. A separate encounter controller owns win, loss and retry.
 
-When playtests call for a choice between attacks or tactics such as waiting and repositioning, use Unity Behavior as the first graph tool to evaluate. Its graph can drive the same attack component. A third-party tree remains an option if a specific requirement warrants it. [Code plan and playtest criteria](#/mech-prototype/5)
+**Agreed 2 December 2026.** Start with a grounded enemy. Use Unity Behavior to choose a shot, a short lateral move to regain sight, or a wait when both sides are blocked. A NavMesh agent moves it to a reachable firing angle. Once the cue begins, the existing attack component finishes the committed shot even if the player reaches cover. Compare the mobile opponent with the stationary one in the same arena. [Step 5 and playtest criteria](#/mech-prototype/5)
 
 ### D-010 · Prioritize keyboard and mouse
 

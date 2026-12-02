@@ -4,7 +4,7 @@
 
 Build one repeatable fight in **Prototype Map**. The player can already move, jump, dash, aim and fire. Give the existing target health, then let one opponent signal and return fire. Show who took damage, end the fight when either combatant dies, and restart it with one input. The first question is whether maneuvering, tracking and dodging one opponent feels good enough to want another attempt.
 
-**Scope for this implementation.** Complete steps 1–4 in order. Step 2 delivers the first hands-on checkpoint with a damageable target. Step 4 delivers the playable duel with a stationary opponent and retry. Use the existing placeholders, the current straight projectile and a few lines of on-screen text. Aiming remains automatic near the reticle, with free aim when there is no eligible target. Build and playtest all four steps with keyboard and mouse. Keep the existing gamepad bindings and read gameplay input through named Input System actions so the same mechanics can later be played on a controller. [Input priority decision D-010](#/mech-prototype/3)
+**Current scope.** Steps 1–4 establish the stationary duel and retry. Step 5 gives the grounded opponent a short sidestep to regain a clear shot around cover. Use the same placeholders, straight projectile and HUD. Aiming remains automatic near the reticle, with free aim when there is no eligible target. Playtest with keyboard and mouse. Keep the existing gamepad bindings and read gameplay input through named Input System actions. [Input priority decision D-010](#/mech-prototype/3)
 
 **Implementation handoff · 25 November 2026.** The owner completed the Step 2 hands-on playtest. Prototype Map now has a stationary opponent with a visible wind-up and a choice of direct or predictive aim. Play the same opening with each setting before tuning the attack. Keep ground speed 15 and dash impulse 50 for comparison. [Prototype test records](#/mech-prototype/1)
 
@@ -55,6 +55,33 @@ Give a scene-local encounter controller three states called **Fighting**, **Won*
 
 **First combat playtest is ready when** a tester can win, deliberately lose and retry in the player without opening the Editor. Repeat with shots in flight at the end of a fight. Both actors must return to their starting positions and health. Check that cooldowns reset, targeting starts fresh, old shots disappear and each death produces one result. Replay the same setup several times before changing a variable.
 
+### 5. Sidestep for a clear shot
+
+Give the grounded opponent one reason to move. When the player breaks sight before wind-up, the enemy can step out from cover, plant its feet and signal the next shot. [Nine Breaker AI experiment](#/mech-prototype/8)
+
+**Implementation**
+
+1. **Set up ground movement.** Bake a `NavMeshSurface` for the arena floor and fixed cover in Prototype Map, sized for the enemy's footprint. Put a matching `NavMeshAgent` on the enemy. Let the agent move the chassis and control facing separately so the mech can strafe while facing the player. Wire the player hitbox and encounter references in the scene.
+2. **Give Unity Behavior the attack decision.** While the encounter is Fighting, check sight from the actual muzzle to the player hitbox center using the existing `CombatRaycast` rules. With clear sight, stop and call `TryStartAttack()` when the weapon is ready. Remove the automatic request from the Ready branch of `EnemyRangedAttack.LateUpdate`. Once accepted, keep the graph's attack action active until `AttackCompleted`. The attack component owns the cue, committed aim point, shot and recovery. The weapon owns its cooldown. Losing sight after the cue lets the committed shot finish.
+3. **Choose a reachable firing angle.** When sight is blocked before the cue, try a short offset on each side, perpendicular to the horizontal direction to the player. Project each candidate onto the nearby NavMesh. Require a complete, short path and clear sight from the prospective muzzle position. Take the shorter valid path and keep that destination until arrival or until progress stalls. Recheck sight from the real muzzle before requesting a shot. If neither side works or the move stalls, stop, wait briefly and reevaluate.
+4. **Stop with the encounter.** On win or loss, stop the graph, clear the agent's path and cancel any pending attack. Retry should start the new scene at the original positions with a fresh decision.
+
+**Keyboard and mouse playtest**
+
+Use the same spawn positions, one gun and one piece of cover. Run the route first with sidestepping disabled, then with it enabled. Use Direct enemy aim, a 0.75-second wind-up and 1-second recovery for both runs. These are comparison settings. The saved scene currently uses Predictive aim, a 0.0001-second wind-up and 0.25-second recovery.
+
+| Player action | Expected result |
+| --- | --- |
+| Stand in the open, then repeat and dash after the amber cue. | Both opponents hold position and fire once per cue. Standing still costs HP. A well-timed dash can avoid the shot. |
+| Break sight before the cue at the edge of cover. Try both edges. | The stationary enemy waits. The mobile enemy takes a reachable sidestep, stops with a clear muzzle angle and cues its shot. |
+| Break sight after the cue. | The enemy stays planted and fires once at its committed point. A wall in the round's path absorbs it. |
+| Stay behind cover wide enough to block both candidate angles. Step back into view. | The enemy waits without pacing or shooting through cover, then resumes when it has a clear shot. |
+| End the fight during a sidestep and during wind-up. Retry each time. | Movement and the cue stop on the result. No pending shot fires. The opening can be repeated after retry. |
+
+Record time from sight loss to the next cue, direction reversals during a sidestep, and what the committed round hit. Ask the tester whether they could tell why the enemy moved and when they still had time to dodge. Extend the existing Play Mode attack and encounter tests with the blocked-before-cue sidestep, both sides blocked, and fight ending in motion.
+
+**Verified during planning, 2 December 2026.** The project lists AI Navigation 2.0.16 and Unity Behavior 1.0.17. The saved scene timings and the Ready-phase attack request above were checked against the Unity project. The moving-enemy duel is pending implementation and playtest.
+
 ## Code review and rewrite decisions
 
 | Area | Finding and recommended change |
@@ -80,7 +107,7 @@ The owner tested the controller cleanup and reported no issues on 2 December 202
 - **Strategy when firing rules diverge.** Changing projectile speed or damage only requires tuning. If a later weapon charges on press and fires on release, extract the firing rule into an interchangeable behavior. Both rules can still launch shots through the existing projectile pool.
 - **Observer for local notifications.** A projectile hit calls `IDamageable.TakeDamage` directly. Each actor’s health raises typed C# events such as `HealthChanged` and `Died`. The HUD and encounter controller listen to the actors they track and unsubscribe when disabled. Consider a ScriptableObject event channel when independently loaded systems need the same notification, for example if music and UI in different scenes both respond to the end of a fight.
 - **Start with one HUD component and defer Model–View–Presenter (MVP).** Health owns HP, targeting owns the lock, and the encounter controller decides the outcome and handles retry. The HUD reads their initial values, listens for changes and updates the widgets. At this stage a separate presenter would mostly forward those same values. Extract one when there is a presentation rule worth testing on its own, such as which warning takes priority, or when a second HUD needs the same display logic.
-- **Finite state machines for attack and encounter flow.** The attack advances through wind-up, fire and recovery. The encounter independently tracks fighting, won or lost. Introduce a Unity Behavior graph when playtests need the enemy to choose among firing, waiting for a clear shot or moving sideways to regain sight. The graph can request an attack, observe completion and cancel it. The attack component still owns its timing. Evaluate a third-party tree only if a concrete requirement emerges, such as resuming an enemy midway through an encounter. [Unity Behavior for Unity 6000.5](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-behavior)
+- **Enemy tactics, attack and encounter flow.** Step 5 uses a Unity Behavior graph to choose between shooting, sidestepping and waiting. The attack advances through wind-up, fire and recovery in C#. The encounter independently tracks fighting, won or lost. [Decision D-009](#/mech-prototype/3)
 
 ## What the playtest decides
 
@@ -96,6 +123,6 @@ In Prototype Map, a directional dash uses up to 25 energy and delivers its full 
 
 Tune the values in **Player Controller → Boost energy**. Start with a powered climb speed of 8 m/s and acceleration of 24 m/s². Use the same opponent and Prototype Map with ground speed 15 and dash impulse 50 for comparison. Try a dash with less than 25 energy and check that it empties the bar, delivers a full dash and triggers the longer recovery. Check tap-jump, releasing and reapplying thrust, low ceilings, landing and retry. Is the trade between using the last bit of energy for a dodge and keeping the shorter recovery delay clear during the fight?
 
-If camera or control problems dominate, repeat the same fight after changing one thing. If players can read the wind-up but find tracking too easy, try a short sideways movement before the shot. If taking cover changes what players expect the enemy to do, test whether it should finish its committed shot, wait or reposition. That choice is the first candidate for a behavior graph. When the duel holds up and the question becomes what makes a second fight interesting, try two encounters using the same arena with one explicit carryover rule.
+If camera or control problems dominate, repeat the same fight after changing one thing. Use the Step 5 comparison to decide whether repositioning makes cover more interesting and the attack still gives the player time to react. When the duel holds up and the question becomes what makes a second fight interesting, try two encounters using the same arena with one explicit carryover rule.
 
 Procedural rooms, rewards, permanent progression, saves, chassis selection, four-weapon loadouts and energy, heat or stagger systems each answer later design questions. The first milestone ends when a tester can fight, retry, and tell us what should change next.
