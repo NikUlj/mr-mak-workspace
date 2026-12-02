@@ -113,6 +113,12 @@ When playtests call for a choice between attacks or tactics such as waiting and 
 
 **Agreed 30 November 2026.** Finish the first repeatable duel with straight rounds. Revisit the grenade launcher, its trajectory and its aim controls when it has a dedicated playtest. [Playtest observations](#/mech-prototype/1) · [Code plan](#/mech-prototype/5)
 
+### D-014 · Share energy between dash and flight
+
+**Agreed 2 December 2026.** Use one boost pool to make climbing and dodging compete for the same energy. The pool recharges after a pause and takes longer to start if emptied. Keep capacity, costs and recharge as Inspector settings for the first playtest. This supersedes the proposed dash cooldown and per-flight thrust allowance. [Code plan](#/mech-prototype/5) · [AC6 reference](https://www.bandainamcoent.com/news/armored-core-vi-fires-of-rubicon-patch-notes-v-1-07)
+
+After the first hands-on pass, the owner requested that any positive energy allow a full dash. Dashing below its listed cost spends the rest of the bar and triggers the longer recovery delay.
+
 ## Future entries
 
 For each new agreement, add a stable decision ID, date, choice, reason, and

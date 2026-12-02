@@ -16,6 +16,9 @@ working. Ask for missing personal preferences; do not invent a biography.
 - Put project knowledge in this repository, not in global agent memory.
 - Use `.agents/skills/workspace-authoring/SKILL.md` for cards and reports. Keep
   related revisions in one card, preserve editable sources, and verify previews.
+- Start a local Workspace server only when the owner explicitly requests one.
+  For routine content edits, use an existing preview when available and verify
+  the changed files with static checks when no preview is running.
 - Register deliverables in `workspace/workspace.json`. Update `updated` when
   substantive work changes a card. Sample cards have `sample: true` so they remain
   visible until explicitly archived; new personal work normally omits that flag.

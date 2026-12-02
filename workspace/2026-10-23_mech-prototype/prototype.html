@@ -76,13 +76,14 @@
   <section class="content-section" id="systems" aria-labelledby="systems-title">
     <div class="section-heading"><div><span class="eyebrow">02 / Current systems</span><h2 id="systems-title">What the source already contains.</h2></div><p>Existing implementation is a starting point for review, rather than a final design commitment.</p></div>
     <div class="system-grid">
-      <article class="direction-card"><div class="card-topline"><span>Movement</span><span>Source present</span></div><h3>Move, jump, dash</h3><p>Camera-relative movement with ground and air acceleration, friction, gravity, capsule-cast collision sliding, and step handling. The model faces camera-forward.</p><code class="source-reference">Assets/Scripts/Player/PlayerController.cs</code></article>
+      <article class="direction-card"><div class="card-topline"><span>Movement</span><span>Source present</span></div><h3>Move, jump, dash and fly</h3><p>Camera-relative movement with ground and air acceleration, friction, gravity, capsule-cast collision sliding, and step handling. Dash and powered ascent share a boost energy pool.</p><code class="source-reference">Assets/Scripts/Player/PlayerController.cs</code></article>
       <article class="direction-card"><div class="card-topline"><span>Camera &amp; targeting</span><span>Source present</span></div><h3>Automatic aim selection</h3><p>Cinemachine third-person following and a crosshair-based target search with a visibility raycast. The configured targeting range is 20 units, with a radius of 6.5% of screen height. The crosshair changes color when a target is selected.</p><code class="source-reference">Assets/Scripts/Targeting/LockOnAim.cs</code></article>
       <article class="direction-card"><div class="card-topline"><span>Weapons</span><span>Source present</span></div><h3>Held fire &amp; pooled bullets</h3><p>Attack fires while held, using a 0.25-second cooldown and either a selected target or the camera crosshair ray. Bullet pools start at 30 per type and expand as needed.</p><code class="source-reference">Assets/Scripts/Weapons/ShootingController.cs<br>Assets/Scripts/Weapons/BulletManager.cs</code></article>
       <article class="direction-card"><div class="card-topline"><span>Projectile data</span><span>Configured</span></div><h3>One default bullet type</h3><p>The default asset sets damage to 10, speed to 20 units/second, and lifetime to 30 seconds. Gravity and piercing are disabled; impact effects and audio are unassigned.</p><code class="source-reference">Assets/Scriptable Objects/DefaultBulletType.asset</code></article>
     </div>
     <div class="scope-note"><b>Scene connections</b><p>On Main Camera, the Cinemachine Brain Updated event calls <code>PlayerAimAndFire.OnCameraUpdated</code>. Locked shots lead the selected hitbox. Free aim follows the reticle. Both weapons use the scene projectile pool and each actor owns its health. The HUD shows both HP values and colors the reticle when locked.</p></div>
     <div class="scope-note"><b>Stationary opponent</b><p>In the original comparison setup, the target starts 14.2 units from the player. Its amber cue lasts 0.75 seconds, followed by one shot and 1 second of recovery. The target starts on Direct. Switch its Shooting Controller’s Aim Mode to Predictive to compare the same attack.</p></div>
+    <div class="scope-note" id="boost-energy"><b>Shared boost energy · 2 December 2026</b><p>The bar under Player HP tracks the energy used by directional dashes and powered ascent. Any energy remaining can fund a full dash. Energy can recover in the air or on the ground, with a longer pause after depletion. Tune capacity, costs, refill and climb under <strong>Player Controller → Boost energy</strong>. See the Code plan tab for starting values and the playtest route.</p></div>
   </section>
 
   <section class="content-section" id="controls" aria-labelledby="controls-title">
@@ -91,13 +92,13 @@
     <div class="table-frame" tabindex="0" role="region" aria-label="Configured controls table"><table><thead><tr><th scope="col">Action</th><th scope="col">Keyboard &amp; mouse</th><th scope="col">Gamepad</th></tr></thead><tbody>
       <tr><th scope="row">Move</th><td>WASD or arrow keys</td><td>Left stick</td></tr>
       <tr><th scope="row">Look</th><td>Mouse / pointer delta</td><td>Right stick</td></tr>
-      <tr><th scope="row">Jump</th><td>Space</td><td>South face button</td></tr>
-      <tr><th scope="row">Dash</th><td>Left Shift</td><td>Left stick press</td></tr>
+      <tr><th scope="row">Jump / powered climb</th><td>Tap / hold Space</td><td>Tap / hold south face button</td></tr>
+      <tr><th scope="row">Dash</th><td>Move + Left Shift</td><td>Move + left stick press</td></tr>
       <tr><th scope="row">Fire (Attack)</th><td>Hold left mouse button or Enter</td><td>Hold west face button</td></tr>
       <tr><th scope="row">Target selection</th><td>Automatic around crosshair</td><td>Automatic around crosshair</td></tr>
       <tr><th scope="row">Retry after the fight</th><td>R</td><td>—</td></tr>
     </tbody></table></div>
-    <p class="detail-note">The bindings are defined in <code>Assets/Input/InputSystem_Actions.inputactions</code>. Keyboard and mouse are the priority for the first duel and the next movement experiments. Dedicated gamepad testing is deferred.</p>
+    <p class="detail-note">The bindings are defined in <code>Assets/Input/InputSystem_Actions.inputactions</code>. Keyboard and mouse are the priority for the shared boost energy playtest. Dedicated gamepad testing is deferred.</p>
   </section>
 
   <section class="content-section" id="packages" aria-labelledby="packages-title">
@@ -117,6 +118,10 @@
 
   <section class="content-section" id="playtests" aria-labelledby="playtests-title">
     <div class="section-heading"><div><span class="eyebrow">05 / Review notes</span><h2 id="playtests-title">What has been verified?</h2></div><p>Keep file inspection distinct from tested game behavior.</p></div>
+    <div class="revision-note" id="boost-energy-playtest">
+      <h3>2 December 2026 · Shared boost energy</h3>
+      <p>An initial Play Mode pass on a copy of Prototype Map verified directional dash costs, the depletion delay, recovery with Jump held, and the ramp, step, jump, air-dash and retry regressions. The owner reported that the shared bar seemed to work and requested that a dash still fire when the bar holds less than the listed cost. The next hands-on check is whether that dash feels full strength and starts the longer recovery.</p>
+    </div>
     <div class="revision-note" id="repeatable-duel-hands-on">
       <h3>1 December 2026 · Quick duel playtest</h3>
       <p>The owner reported that win, loss and retry seemed to be working in a quick pass. The report did not specify which outcomes or which player build were checked.</p>
