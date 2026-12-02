@@ -9,7 +9,7 @@ points to those locations.
 - [Prototype wiki](../../../workspace/2026-10-23_mech-prototype/prototype.html)
 - [Source inventory](../project-snapshot.md)
 
-The main project uses Unity **6000.5.2f1** and `Assets/Scenes/Prototype Map.unity`.
+The main project uses Unity **6000.6.11f1**, pinned in `ProjectSettings/ProjectVersion.txt`, and `Assets/Scenes/Prototype Map.unity`.
 
 ## Unity 7 combat rebuild
 

@@ -1,6 +1,6 @@
 # Code plan for the first combat playtest
 
-**Plan updated 1 December 2026 · Movement baseline at `ab5d1fa`**
+**Plan updated 2 December 2026 · Movement baseline at `ab5d1fa`**
 
 Build one repeatable fight in **Prototype Map**. The player can already move, jump, dash, aim and fire. Give the existing target health, then let one opponent signal and return fire. Show who took damage, end the fight when either combatant dies, and restart it with one input. The first question is whether maneuvering, tracking and dodging one opponent feels good enough to want another attempt.
 
@@ -66,7 +66,9 @@ Give a scene-local encounter controller three states called **Fighting**, **Won*
 
 **Controller readability and Inspector layout · 1 December 2026.** `PlayerController` groups its settings under References, Ground movement, Air movement, Jump and dash, Collision, and Camera look. A tooltip explains the capsule clearance set by `skinWidth`. The cleanup removed the unused aim field, frame counter and old experiments. The collision methods call per-frame travel `displacement`.
 
-Unity 6000.5.2f1 compiled the cleanup with zero console errors. The player prefab still loads ground speed 15, dash impulse 50 and step height 0.3, with both controller references assigned. Four temporary Play Mode checks on a saved copy of Prototype Map passed for a shallow ramp, a 25 cm step, jumping and landing, low-ceiling contact, an air dash into a corner, and camera turning. The original and cleaned controllers had identical results across all 25 Play Mode cases, including 12 existing combat test failures. Repeat the full Step 1 keyboard and mouse route before tuning dash cooldown.
+Unity 6000.5.2f1 compiled the cleanup with zero console errors. The player prefab still loads ground speed 15, dash impulse 50 and step height 0.3, with both controller references assigned. Four temporary Play Mode checks on a saved copy of Prototype Map passed for a shallow ramp, a 25 cm step, jumping and landing, low-ceiling contact, an air dash into a corner, and camera turning. The original and cleaned controllers had identical results across all 25 Play Mode cases, including 12 existing combat test failures.
+
+The owner tested the controller cleanup and reported no issues on 2 December 2026. Dash cooldown is the next experiment.
 
 ## Architecture for this prototype
 

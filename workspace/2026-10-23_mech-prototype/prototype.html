@@ -33,7 +33,7 @@
   </header>
 
   <dl class="status-strip" aria-label="Prototype status">
-    <div><dt>Unity Editor</dt><dd>6000.5.2f1</dd></div>
+    <div><dt>Unity Editor</dt><dd>6000.6.11f1</dd></div>
     <div><dt>Starting scene</dt><dd>Prototype Map</dd></div>
     <div><dt>Movement review</dt><dd>Baseline route passed</dd></div>
   </dl>
@@ -54,7 +54,7 @@
         <p>Extract <code>AC_Game.url</code> from the ZIP, then open it on this Windows PC to reach the project folder. No second copy or folder junction is used.</p>
       </div>
       <dl class="readiness">
-        <div><dt>Engine &amp; renderer</dt><dd>Unity 6000.5.2f1 · Universal Render Pipeline 17.5.0</dd></div>
+        <div><dt>Engine &amp; renderer</dt><dd>Unity 6000.6.11f1 · Universal Render Pipeline 17.6.0</dd></div>
         <div><dt>Enabled build scene</dt><dd><code>Assets/Scenes/Prototype Map.unity</code></dd></div>
         <div><dt>Version control</dt><dd>Player prefab tuning checked at <code>ab5d1fa</code> on branch <code>side</code>, 22 November 2026.</dd></div>
         <div><dt>Script folders</dt><dd>The 13 gameplay scripts are grouped under <code>Assets/Scripts/</code> in <code>Player</code>, <code>Enemies</code>, <code>Targeting</code>, <code>Weapons</code>, <code>Combat</code>, and <code>UI</code>.</dd></div>
@@ -65,7 +65,7 @@
       <summary>Open and run the project</summary>
       <ol class="launch-steps">
         <li>In Unity Hub, add the existing project at <code>F:\Unity Projects\AC_Game</code> if it is not already listed.</li>
-        <li>Open it with <strong>6000.5.2f1</strong>. The installed Editor is at <code>F:\Unity Versions\6000.5.2f1\Editor\Unity.exe</code>.</li>
+        <li>Open it with the version pinned in <code>ProjectSettings/ProjectVersion.txt</code>. The installed Editor is at <code>F:\Unity Versions\6000.6.11f1\Editor\Unity.exe</code>.</li>
         <li>Open <code>Assets/Scenes/Prototype Map.unity</code>, then enter Play mode and focus the Game view.</li>
         <li>Use the bindings below. The player script locks the mouse cursor on startup. Exit Play mode through the Editor when finished.</li>
       </ol>
@@ -103,15 +103,16 @@
   <section class="content-section" id="packages" aria-labelledby="packages-title">
     <div class="section-heading"><div><span class="eyebrow">04 / Project setup</span><h2 id="packages-title">Packages and existing assets.</h2></div><p>The Unity folder keeps its own source, imported content, and Git history.</p></div>
     <dl class="question-list">
-      <div><dt>Universal Render Pipeline</dt><dd>17.5.0</dd></div><div><dt>Input System</dt><dd>1.19.0</dd></div>
-      <div><dt>Cinemachine</dt><dd>3.1.7</dd></div><div><dt>AI Navigation</dt><dd>2.0.13</dd></div>
-      <div><dt>Timeline</dt><dd>1.8.12</dd></div><div><dt>Unity UI (uGUI)</dt><dd>2.5.0</dd></div>
-      <div><dt>Test Framework</dt><dd>1.7.0</dd></div><div><dt>Visual Scripting</dt><dd>1.9.11</dd></div>
+      <div><dt>Universal Render Pipeline</dt><dd>17.6.0</dd></div><div><dt>Input System</dt><dd>1.20.1</dd></div>
+      <div><dt>Cinemachine</dt><dd>6.6.0</dd></div><div><dt>AI Navigation</dt><dd>2.0.16</dd></div>
+      <div><dt>Timeline</dt><dd>6.6.0</dd></div><div><dt>Unity UI (uGUI)</dt><dd>2.6.0</dd></div>
+      <div><dt>Test Framework</dt><dd>1.8.0</dd></div><div><dt>Visual Scripting</dt><dd>1.9.13</dd></div>
       <div><dt>Unity Pipeline</dt><dd>1.0.1 · live Editor CLI</dd></div>
     </dl>
-    <div class="scope-note"><b>Renderer &amp; input</b><p>Graphics settings reference <code>Assets/Settings/PC_RPAsset.asset</code>. Input settings point to the project action asset; the player settings permit both input backends. Mobile render settings are also present, without establishing a mobile release plan.</p></div>
-    <div class="scope-note"><b>Live Editor connection</b><p>On 6000.5.2f1, Pipeline can warn that it failed to publish its descriptor during script reload. The project retries registration after reload. <code>unity status</code> reported ready and <code>unity command scene list_open</code> returned Prototype Map. The owner chose to keep the official package and accept the warning for now.</p></div>
-    <div class="scope-note"><b>Asset catalogue</b><p>The Assets tab now records the player/camera setup, prototype map, bullets/crosshair, and imported Cinemachine samples. They remain in AC_Game. Their provenance and final-game suitability have not been assessed; no newly generated work was added during this inspection. Imported samples are under version 3.1.3, while the current Cinemachine dependency is 3.1.7.</p></div>
+    <div class="scope-note"><b>Renderer</b><p>Graphics settings reference <code>Assets/Settings/PC_RPAsset.asset</code>. Mobile render settings are also present, without establishing a mobile release plan.</p></div>
+    <div class="scope-note" id="input-backend"><b>Input Manager deprecation</b><p>Unity logged a deprecation warning for the legacy Input Manager on 2 December 2026. Active Input Handling is set to <strong>Both</strong>. Movement, camera look, firing and retry already use the project’s Input System actions. The Prototype Map EventSystem uses <code>InputSystemUIInputModule</code>.</p><p>The proposed follow-up is to select <strong>Input System Package (New)</strong> under Player settings and verify the Prototype Map controls, retry and UI input after Unity restarts. Check that the warning clears on startup. <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/Installation.html#select-a-back-end">Unity’s input backend setup</a></p></div>
+    <div class="scope-note"><b>Live Editor connection · 2 December 2026</b><p>The owner upgraded to Unity 6000.6.11f1 and reinstalled Pipeline 1.0.1 after the CLI reported that Pipeline was unavailable when they tried reinstalling it on 6000.5.2f1. <code>unity status</code> reported ready, and <code>unity command scene list_open</code> confirmed Prototype Map was active. The earlier descriptor warning occurred during script reload on 6000.5.2f1.</p></div>
+    <div class="scope-note"><b>Asset catalogue</b><p>The Assets tab now records the player/camera setup, prototype map, bullets/crosshair, and imported Cinemachine samples. They remain in AC_Game. Their provenance and final-game suitability have not been assessed; no newly generated work was added during this inspection. The imported Cinemachine samples are in the 3.1.3 folder.</p></div>
   </section>
 
   <section class="content-section" id="playtests" aria-labelledby="playtests-title">

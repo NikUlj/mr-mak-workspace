@@ -59,9 +59,9 @@ wiki, generated working assets, decisions, and review evidence. The local
 `projects/mech-prototype/prototype/` folder is a pointer, not a second game
 project. Do not move the Unity folder or create a junction into Workspace.
 
-The current files identify Unity 6000.5.2f1 and the Prototype Map scene. Use
-the existing implementation as the starting point, with runtime quality still
-to be checked. Its controls and systems do not settle the final game design.
+The October review identified Unity 6000.5.2f1 and the Prototype Map scene.
+Use the existing implementation as the starting point. Its controls and
+systems do not settle the final game design.
 Catalogue existing assets by their Unity paths; record a generated asset's
 chosen source revision and runtime import location when it is integrated.
 
