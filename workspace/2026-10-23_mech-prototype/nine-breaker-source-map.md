@@ -25,6 +25,8 @@ Unity script paths start at `Assets/Scripts/`. Unity 6 is `F:\Unity Projects\AC_
 
 ### Opponents, encounters and loadouts
 
+The [Nine Breaker AI study](#/mech-prototype/8) traces how the rival chooses and holds a maneuver, identifies four maneuvers in a Versus replay and maps the simpler enemy controllers to our first NPC duel.
+
 - **Read COM for rival mechs.** `DF_ComInKey` (`com/com.cpp:365`) emits input for the same AC control path a player uses. The battle loop consumes it in `ComProc` (`main/loop_sortie.cpp:908`). The useful boundaries are sensing and reaction delays, scoring movement/weapon choices, then issuing commands. For simpler NPCs, use `enemy/enemy.cpp` and the type-specific controllers. The Unity 6 checkout's `Enemies/EnemyRangedAttack.cs` is a starting point for weapon timing and telegraphing.
 - **Trace the battle lifecycle.** `LoopSortie_Begin` / `Do` / `End` own setup, the battle loop and cleanup. `event/event.cpp:325` dispatches Versus end conditions, and `main/sortie.cpp` records results and timeout. `menu/mgarage.cpp`, `menu/mvss.cpp` and `menu/marena_match.cpp` show where garage, Versus and Arena hand off into battle.
 - **Separate definitions, derived stats and live state.** `ac/acasm.cpp` builds runtime params from part data, and `ac/asmparam.cpp` loads shared tuning from the disc. `ac/acptsres.cpp` resolves per-part weapon, projectile, effect and icon definitions. For the prototype's complete-chassis direction, this is a reference for chassis/weapon data and stat derivation. Existing Unity weapon data starts at `Weapons/BulletType.cs`.

@@ -234,6 +234,10 @@
         {
           "name": "Nine Breaker source map",
           "path": "nine-breaker-source-map.md"
+        },
+        {
+          "name": "Nine Breaker AI",
+          "path": "nine-breaker-ai.md"
         }
       ],
       "status": "active",
