@@ -68,7 +68,7 @@ Give a scene-local encounter controller three states called **Fighting**, **Won*
 
 Unity 6000.5.2f1 compiled the cleanup with zero console errors. The player prefab still loads ground speed 15, dash impulse 50 and step height 0.3, with both controller references assigned. Four temporary Play Mode checks on a saved copy of Prototype Map passed for a shallow ramp, a 25 cm step, jumping and landing, low-ceiling contact, an air dash into a corner, and camera turning. The original and cleaned controllers had identical results across all 25 Play Mode cases, including 12 existing combat test failures.
 
-The owner tested the controller cleanup and reported no issues on 2 December 2026. Dash cooldown is the next experiment.
+The owner tested the controller cleanup and reported no issues on 2 December 2026. The project switched to Input System Package (New) before the mobility experiments. Dash cooldown is the next gameplay experiment. [Current input setup](#/mech-prototype/1)
 
 ## Architecture for this prototype
 
